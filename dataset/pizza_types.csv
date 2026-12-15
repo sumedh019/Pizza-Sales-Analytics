@@ -1,0 +1,17 @@
+pizza_type_id,category_id,pizza_name
+1,1,Pepperoni
+2,1,Margherita
+3,1,Ham and Pineapple
+4,1,Sausage Melt
+5,2,Garden Fresh
+6,2,Forest Mushroom
+7,2,Spinach Feta
+8,2,Roasted Corn
+9,3,BBQ Chicken
+10,3,Chicken Pesto
+11,3,Buffalo Chicken
+12,3,Chicken Tikka
+13,4,Truffle Supreme
+14,4,Meat Feast
+15,4,Pear and Brie
+16,4,Chilli Honey
