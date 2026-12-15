@@ -10,6 +10,17 @@ A MySQL 8.0 project that turns a year of **synthetic restaurant receipts** into 
 
 Figures above come from Q01 on MySQL Community Server 8.0.46. Dollar amounts are simulated USD before tax and tips.
 
+## Explore the SQL
+
+| Business question | Query | Verified result |
+|---|---|---|
+| When do the most orders arrive? | [Q07 · Hourly volume](sql/04_basic_analysis.sql#L28) | 4,701 orders between 19:00 and 19:59 across the year |
+| How busy is a typical weekend day? | [Q15 · Daily averages](sql/05_intermediate_analysis.sql#L15) | 93.13 orders, compared with 69.42 on weekdays |
+| Which two recipes share the most tickets? | [Q16 · Basket pairs](sql/05_intermediate_analysis.sql#L22) | Margherita and Pepperoni share 1,353 tickets |
+| How did December sales change? | [Q25 · Monthly growth](sql/06_advanced_analysis.sql#L3) | Revenue rose 17.46% from November |
+| How many recipes generate 80% of revenue? | [Q30 · Pareto analysis](sql/06_advanced_analysis.sql#L38) | The first 11 recipes account for 81.63% |
+| Does the most frequent pair occur more often than expected? | [Q36 · Lift](sql/06_advanced_analysis.sql#L93) | Its lift of 0.835 falls below the independence benchmark of 1 |
+
 ## Business problem
 
 A restaurant manager needs to choose staffing hours, prepare ingredients and decide which products deserve promotion. The same receipts can give misleading answers when a report counts lines as orders or treats a frequent pair as evidence of a successful bundle.
@@ -160,6 +171,8 @@ The optional [integration test](tests/check_reports.py) runs all 36 reports thro
 ```powershell
 py -3.12 tests/check_reports.py mysql --login-path=pizza
 ```
+
+The verified run printed `PASS: 36 report checks, 27805 tickets, 71837 units, USD 1065351.25`. The SQL validation also confirmed that 16 invalid inputs were rejected. In a separate rollback test, an extra constraint forced the final order-line insert to fail. The category, order and order-line tables all remained empty.
 
 ## Limits and extensions
 

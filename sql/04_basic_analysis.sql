@@ -25,7 +25,7 @@ SELECT t.pizza_name, COALESCE(p.units,0) AS sold
 FROM pizza_types t LEFT JOIN v_products p USING (pizza_type_id)
 ORDER BY sold, t.pizza_name LIMIT 5;
 
--- Q07. When are the queues longest by ticket volume? Group by local start hour.
+-- Q07. When do the most tickets arrive? Group by local start hour.
 SELECT HOUR(ordered_at) AS start_hour, COUNT(*) AS tickets
 FROM orders GROUP BY start_hour ORDER BY tickets DESC, start_hour;
 
